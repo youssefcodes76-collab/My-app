@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدردشة الخاصة</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#1c1e21;--muted:#6b7280;--accent:#2563eb;--mine:#2563eb;--mine-t:#fff;--other:#e5e7eb;--border:#d9dce1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#181b21;--text:#e8eaed;--muted:#9aa0a6;--accent:#3b82f6;--mine:#3b82f6;--mine-t:#fff;--other:#262a32;--border:#2e333b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#181b21;--text:#e8eaed;--muted:#9aa0a6;--accent:#3b82f6;--mine:#3b82f6;--mine-t:#fff;--other:#262a32;--border:#2e333b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.screen{height:100%;display:flex;flex-direction:column}
+#lock{align-items:center;justify-content:center;padding:20px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;width:100%;max-width:360px;text-align:center}
+.box h1{font-size:20px;margin:0 0 6px}.box p{color:var(--muted);margin:0 0 18px;font-size:14px}
+input[type=text],input[type=password],#txt,#nm,#pw{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+button{padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-family:inherit;cursor:pointer}
+button:disabled{opacity:.5}
+.box button{width:100%;margin-top:10px}
+.err{color:#dc2626;font-size:13px;min-height:18px;margin-top:8px}
+#chat{display:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--border);gap:6px}
+header b{font-size:16px}header span{color:var(--muted);font-size:13px;margin-inline-start:8px}
+header .hb{display:flex;gap:6px;align-items:center}
+header button{background:transparent;color:var(--muted);padding:6px 10px;border:1px solid var(--border);font-size:14px}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--other);align-self:flex-start;overflow-wrap:anywhere}
+.m.me{background:var(--mine);color:var(--mine-t);align-self:flex-end}
+.m.sticker{background:transparent;padding:0}
+.m .n{font-size:11px;opacity:.75;margin-bottom:2px}
+.m .t{white-space:pre-wrap;font-size:15px;line-height:1.5}
+.m .st{font-size:76px;line-height:1.1}
+.m img,.m video{display:block;max-width:100%;max-height:300px;border-radius:10px;margin-top:2px}
+.m img{cursor:zoom-in}
+.m .ld{background:rgba(0,0,0,.25);color:inherit;margin-top:4px}
+.m .d{font-size:10px;opacity:.65;margin-top:3px;text-align:left}
+.empty{color:var(--muted);text-align:center;margin:auto;font-size:14px}
+#status{font-size:12px;color:var(--muted);padding:0 16px 6px;background:var(--card);min-height:18px}
+#panel{display:none;background:var(--card);border-top:1px solid var(--border);max-height:200px;overflow-y:auto;padding:8px;flex-wrap:wrap;gap:4px;justify-content:center}
+#panel.open{display:flex}
+#panel button{background:transparent;padding:4px;font-size:30px;line-height:1}
+#tabs{display:none;gap:6px;padding:6px 8px 0;background:var(--card);border-top:1px solid var(--border)}
+#tabs.open{display:flex}
+#tabs button{padding:5px 12px;font-size:13px;background:var(--other);color:var(--text)}
+#tabs button.on{background:var(--accent);color:#fff}
+#bar{display:flex;gap:6px;padding:10px;background:var(--card);border-top:1px solid var(--border);align-items:center}
+#bar #txt{flex:1;min-width:0}
+.ic{background:transparent;font-size:22px;padding:6px 8px;color:var(--text)}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50}
+#viewer img{max-width:96%;max-height:96%}
+#incoming{position:fixed;top:env(safe-area-inset-top,0px);left:10px;right:10px;margin-top:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;display:none;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.3);align-items:center;gap:8px;justify-content:space-between}
+#incoming.open{display:flex}
+#incoming .bt{display:flex;gap:6px}
+#call{position:fixed;inset:0;background:#0b0c0f;z-index:40;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#call.open{display:flex}
+#grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;padding:6px;overflow:auto;align-content:center}
+.tile{position:relative;background:#1b1e25;border-radius:12px;overflow:hidden;min-height:140px;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .av{font-size:44px}
+.tile .lb{position:absolute;bottom:6px;right:8px;color:#fff;font-size:12px;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:8px;z-index:2}
+#ctl{display:flex;gap:14px;justify-content:center;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#ctl button{width:54px;height:54px;border-radius:50%;font-size:22px;padding:0;background:#2a2e37}
+#ctl button.off{background:#8a2a2a}
+#ctl #hang{background:#dc2626}
+#cinfo{color:#9aa0a6;text-align:center;font-size:13px;padding:8px}
+</style>
+</head>
+<body>
+
+<div id="lock" class="screen">
+  <div class="box">
+    <h1>🔒 الدردشة الخاصة</h1>
+    <div id="s1">
+      <p>الأول اكتب اسمك</p>
+      <input id="nm" type="text" placeholder="اسمك" maxlength="20" autocomplete="off">
+      <button id="next">التالي</button>
+    </div>
+    <div id="s2" style="display:none">
+      <p id="hello"></p>
+      <input id="pw" type="password" placeholder="كلمة السر" autocomplete="off">
+      <button id="enter">دخول</button>
+      <button id="back" style="background:transparent;color:var(--muted)">تغيير الاسم</button>
+    </div>
+    <div id="lockErr" class="err"></div>
+  </div>
+</div>
+
+<div id="chat" class="screen">
+  <header>
+    <div><b>💬 المحادثة</b><span id="me"></span></div>
+    <div class="hb"><button id="cAud" style="display:none" title="مكالمة صوت">📞</button><button id="cVid" style="display:none" title="مكالمة فيديو">📹</button><button id="leave">خروج</button></div>
+  </header>
+  <div id="msgs"><div class="empty">جاري التحميل…</div></div>
+  <div id="status"></div>
+  <div id="tabs"><button id="tSt" class="on">ستيكرات</button><button id="tEm">إيموجي</button></div>
+  <div id="panel"></div>
+  <div id="bar">
+    <button class="ic" id="face" title="ستيكرات وإيموجي">😊</button>
+    <button class="ic" id="att" title="صورة أو فيديو">📎</button>
+    <input id="file" type="file" accept="image/*,video/*" multiple style="display:none">
+    <input id="txt" type="text" placeholder="اكتب رسالتك…" maxlength="1000" autocomplete="off">
+    <button id="send">إرسال</button>
+  </div>
+</div>
+<div id="viewer"><img id="vimg" alt=""></div>
+
+<div id="incoming"><div id="inTxt"></div><div class="bt"><button id="inYes">رد</button><button id="inNo" style="background:#dc2626">رفض</button></div></div>
+
+<div id="call">
+  <div id="cinfo"></div>
+  <div id="grid"></div>
+  <div id="ctl"><button id="bMic" title="الميكروفون">🎤</button><button id="bCam" title="الكاميرا">📷</button><button id="hang" title="إنهاء">📵</button></div>
+</div>
+
+<script>
+const PASS="9235op9235op";
+const $=id=>document.getElementById(id);
+let db=null,assets=null,room=null,myId="anon",started=false,myName="";
+
+function sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function sset(k,v){try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
+function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function status(t){$("status").textContent=t||""}
+
+/* ---------- الدخول: الاسم ثم كلمة السر ---------- */
+function toPass(){
+  const n=$("nm").value.trim();
+  if(!n){$("lockErr").textContent="لازم تكتب اسمك الأول";return}
+  myName=n;lset("nick",n);$("lockErr").textContent="";
+  $("s1").style.display="none";$("s2").style.display="block";
+  $("hello").textContent="أهلاً "+n+"، اكتب كلمة السر";$("pw").focus();
+}
+function tryLogin(){
+  if($("pw").value===PASS){sset("ok","1");sset("name",myName);openChat()}
+  else{$("lockErr").textContent="كلمة السر غلط ❌";$("pw").value=""}
+}
+$("nm").value=lget("nick")||"";
+$("next").onclick=toPass;
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter")toPass()});
+$("enter").onclick=tryLogin;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
+$("back").onclick=()=>{$("s2").style.display="none";$("s1").style.display="block";$("lockErr").textContent=""};
+$("leave").onclick=()=>{endCall();sset("ok",null);sset("name",null);location.reload()};
+if(sget("ok")==="1"&&sget("name")){myName=sget("name");openChat()}
+function openChat(){$("lock").style.display="none";$("chat").style.display="flex";$("me").textContent="("+myName+")";startChat()}
+
+/* ---------- الاتصال ---------- */
+async function startChat(){
+  if(started)return;started=true;
+  try{const u=await claude.use("user");if(u)myId=await u.id()}catch(e){}
+  try{assets=await claude.use("assets")}catch(e){assets=null}
+  try{room=await claude.use("room")}catch(e){room=null}
+  if(room&&window.RTCPeerConnection){$("cAud").style.display="";$("cVid").style.display="";initCalls()}
+  try{db=await claude.use("db")}catch(e){db=null}
+  if(!db){$("msgs").innerHTML='<div class="empty">الدردشة مش متاحة دلوقتي (لازم تسجل دخول لـ Claude).</div>';return}
+  const timer=setTimeout(()=>status("التحميل بطيء…"),10000);
+  db.collection("chat").orderBy("ts","desc").limit(200).onSnapshot(snap=>{
+    clearTimeout(timer);
+    render(snap.docs.map(d=>({id:d.id,...d.data()})).reverse());
+  },err=>{clearTimeout(timer);status("حصل خطأ في الاتصال: "+err.code)});
+}
+
+function safeUrl(u){
+  if(typeof u!=="string")return null;
+  return(u.startsWith("/_blob/")||u.startsWith("https://")||u.startsWith("data:image/jpeg;base64,"))?u:null;
+}
+
+const shown=new Set();
+function render(list){
+  const box=$("msgs");
+  const near=box.scrollHeight-box.scrollTop-box.clientHeight<250;
+  const fresh=list.filter(m=>!shown.has(m.id));
+  if(!list.length){if(!box.querySelector(".empty")){box.textContent="";const e=document.createElement("div");e.className="empty";e.textContent="لسه مفيش رسائل. ابدأ المحادثة 👋";box.appendChild(e)}return}
+  if(!fresh.length)return;
+  const em=box.querySelector(".empty");if(em)em.remove();
+  for(const m of fresh){shown.add(m.id);box.appendChild(buildMsg(m))}
+  if(near||fresh.some(m=>m.uid===myId))box.scrollTop=box.scrollHeight;
+}
+function buildMsg(m){
+  const el=document.createElement("div");
+  el.className="m"+(m.uid===myId?" me":"")+(m.type==="sticker"?" sticker":"");
+  const n=document.createElement("div");n.className="n";n.textContent=m.name||"مجهول";el.appendChild(n);
+  const u=safeUrl(m.url);
+  if(m.type==="sticker"){const s=document.createElement("div");s.className="st";s.textContent=m.text||"";el.appendChild(s)}
+  else if(m.type==="image"&&u){const i=document.createElement("img");i.src=u;i.loading="lazy";i.alt="صورة";i.onclick=()=>{$("vimg").src=i.src;$("viewer").style.display="flex"};el.appendChild(i)}
+  else if(m.type==="video"&&u){const v=document.createElement("video");v.src=u;v.controls=true;v.preload="metadata";v.playsInline=true;el.appendChild(v)}
+  else if(m.type==="video"&&m.fid){
+    const b=document.createElement("button");b.className="ld";b.textContent="▶ تحميل الفيديو";
+    b.onclick=()=>loadChunkVideo(m,b,el);el.appendChild(b);
+  }
+  if(m.type==="text"){const t=document.createElement("div");t.className="t";t.textContent=m.text||"";el.appendChild(t)}
+  const d=document.createElement("div");d.className="d";
+  d.textContent=m.ts?new Date(m.ts).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):"";
+  el.appendChild(d);return el;
+}
+$("viewer").onclick=()=>{$("viewer").style.display="none"};
+
+/* ---------- الإرسال ---------- */
+async function post(data){
+  if(!db)return false;
+  try{await db.collection("chat").add({name:myName,uid:myId,ts:Date.now(),...data});status("");return true}
+  catch(e){status(e.code==="invalid_argument"?"مش مسموحلك تبعت رسائل (صلاحية قراءة فقط).":"ماتبعتتش الرسالة، جرب تاني.");return false}
+}
+async function sendText(){
+  const text=$("txt").value.trim();if(!text)return;
+  $("send").disabled=true;
+  if(await post({type:"text",text}))$("txt").value="";
+  $("send").disabled=false;$("txt").focus();
+}
+$("send").onclick=sendText;
+$("txt").addEventListener("keydown",e=>{if(e.key==="Enter")sendText()});
+
+/* ---------- صور وفيديو ---------- */
+async function compressImage(file){
+  const bmp=await createImageBitmap(file);
+  let scale=Math.min(1,1100/Math.max(bmp.width,bmp.height)),q=.75;
+  for(let i=0;i<8;i++){
+    const c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+    const url=c.toDataURL("image/jpeg",q);
+    if(url.length<215000)return url;
+    q=Math.max(.4,q-.1);scale*=.8;
+  }
+  throw new Error("big");
+}
+function fileToB64(file){
+  return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(file)});
+}
+async function sendOne(f){
+  const type=f.type.startsWith("image/")?"image":f.type.startsWith("video/")?"video":null;
+  if(!type){status("النوع ده مش مدعوم (صور وفيديو بس).");return}
+  if(f.size>20*1024*1024){status("الملف أكبر من 20 ميجا.");return}
+  status("جاري رفع "+(type==="image"?"الصورة":"الفيديو")+"…");
+  if(assets){
+    try{const r=await assets.upload(f);if(await post({type,url:r.url}))return}
+    catch(e){/* نكمل بالطريقة البديلة */}
+  }
+  if(type==="image"){
+    try{const url=await compressImage(f);await post({type:"image",url})}
+    catch(e){status("مقدرتش أجهز الصورة دي، جرب صورة تانية.")}
+    return;
+  }
+  if(f.size>3*1024*1024){status("الفيديو أكبر من 3 ميجا (الحد الأقصى بدون صلاحية الرفع الكاملة).");return}
+  try{
+    const b64=await fileToB64(f),SZ=180000,n=Math.ceil(b64.length/SZ),fid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    for(let i=0;i<n;i++){
+      status("جاري رفع الفيديو "+(i+1)+"/"+n+"…");
+      await db.collection("fchunks").add({fid,i,d:b64.slice(i*SZ,(i+1)*SZ)});
+    }
+    await post({type:"video",fid,n,mime:f.type||"video/mp4"});
+  }catch(e){status("فشل رفع الفيديو"+(e&&e.code?" ("+e.code+")":"")+".")}
+}
+async function sendFiles(files){
+  if(!db)return;
+  for(const f of files)await sendOne(f);
+  status("");
+}
+$("att").onclick=()=>$("file").click();
+$("file").onchange=e=>{const fs=[...e.target.files];e.target.value="";sendFiles(fs)};
+$("txt").addEventListener("paste",e=>{
+  const fs=[...(e.clipboardData&&e.clipboardData.files||[])];
+  if(fs.length){e.preventDefault();sendFiles(fs)}
+});
+async function loadChunkVideo(m,btn,el){
+  btn.disabled=true;btn.textContent="جاري التحميل…";
+  try{
+    const s=await db.collection("fchunks").where("fid","==",m.fid).get();
+    const parts=s.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i);
+    if(parts.length<m.n)throw new Error("missing");
+    const bin=atob(parts.map(p=>p.d).join(""));
+    const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    const v=document.createElement("video");v.controls=true;v.playsInline=true;
+    v.onerror=()=>status("الفيديو ده مش بيشتغل هنا.");
+    v.src=URL.createObjectURL(new Blob([arr],{type:m.mime||"video/mp4"}));
+    btn.replaceWith(v);
+  }catch(e){btn.disabled=false;btn.textContent="⚠️ فشل التحميل، دوس تاني"}
+}
+
+/* ---------- ستيكرات وإيموجي ---------- */
+const STICKERS="😂 🤣 😍 🥰 😎 🤩 🥳 😭 😡 🤯 😱 🤔 🙄 😴 🤗 😘 👍 👎 👏 🙏 💪 🔥 ❤️ 💔 🎉 🎂 🌹 ⭐ 💯 ✅ ❌ 🐱 🐶 🐵 🦁 🐼 🍕 🍔 ☕ ⚽ 🚗 ✈️ 🌙 ☀️".split(" ");
+const EMOJIS="😀 😃 😄 😁 😆 😅 😂 🙂 😉 😊 😇 😍 😘 😋 😜 🤪 😎 🤓 🥳 😏 😒 😞 😔 😢 😭 😤 😡 🤬 😱 😨 😰 🤗 🤔 🤫 😶 😐 🙄 😬 😴 🤤 🤢 🤮 🤧 😷 🤒 👍 👎 👌 ✌️ 🤞 🤝 👏 🙌 🙏 💪 👀 💋 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💕 💯 🔥 ✨ 🎉 🎁 ☕ 🍕 🍔 🌹 ⭐ ✅ ❌".split(" ");
+let tab="st";
+function fillPanel(){
+  const p=$("panel");p.textContent="";
+  for(const s of(tab==="st"?STICKERS:EMOJIS)){
+    const b=document.createElement("button");b.textContent=s;
+    b.onclick=()=>{
+      if(tab==="st"){post({type:"sticker",text:s});$("panel").classList.remove("open");$("tabs").classList.remove("open")}
+      else{$("txt").value+=s;$("txt").focus()}
+    };
+    p.appendChild(b);
+  }
+  $("tSt").className=tab==="st"?"on":"";$("tEm").className=tab==="em"?"on":"";
+}
+$("face").onclick=()=>{
+  const open=!$("panel").classList.contains("open");
+  $("panel").classList.toggle("open",open);$("tabs").classList.toggle("open",open);
+  if(open)fillPanel();
+};
+$("tSt").onclick=()=>{tab="st";fillPanel()};
+$("tEm").onclick=()=>{tab="em";fillPanel()};
+
+/* ---------- المكالمات (WebRTC) ---------- */
+const cid=Math.random().toString(36).slice(2,10);
+const ICE={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
+let local=null,inCall=false,callMode="audio",inviteTimer=null;
+const pcs=new Map(),bufs=new Map(),pend=new Map();
+
+function sig(d){return room?room.emit("call",{from:cid,name:myName,...d}).catch(()=>{}):Promise.resolve()}
+async function sendSdp(to,ty,sdp){
+  const sid=Math.random().toString(36).slice(2,8),n=Math.ceil(sdp.length/2800);
+  for(let i=0;i<n;i++)await sig({t:"sdp",to,ty,sid,i,n,d:sdp.slice(i*2800,(i+1)*2800)});
+}
+function initCalls(){
+  room.on("call",async m=>{
+    const d=m.data;if(!d||typeof d!=="object"||d.from===cid)return;
+    if(d.to&&d.to!==cid)return;
+    try{
+      if(d.t==="invite"){if(!inCall)showInvite(d)}
+      else if(d.t==="join"){if(inCall)await offerTo(d.from,d.name)}
+      else if(d.t==="sdp")await onSdp(d);
+      else if(d.t==="ice"){
+        const pc=pcs.get(d.from);
+        if(pc&&pc.remoteDescription){try{await pc.addIceCandidate(d.c)}catch(e){}}
+        else{if(!pend.has(d.from))pend.set(d.from,[]);pend.get(d.from).push(d.c)}
+      }
+      else if(d.t==="leave")closePeer(d.from);
+    }catch(e){}
+  });
+  $("cAud").onclick=()=>startCall("audio",false);
+  $("cVid").onclick=()=>startCall("video",false);
+  $("hang").onclick=endCall;
+  $("bMic").onclick=()=>toggle("audio",$("bMic"));
+  $("bCam").onclick=()=>toggle("video",$("bCam"));
+  $("inNo").onclick=hideInvite;
+  addEventListener("pagehide",endCall);
+}
+function showInvite(d){
+  $("inTxt").textContent="📞 "+String(d.name||"حد").slice(0,20)+" بيتصل بيك ("+(d.mode==="video"?"فيديو":"صوت")+")";
+  $("incoming").classList.add("open");
+  $("inYes").onclick=()=>{hideInvite();startCall(d.mode==="video"?"video":"audio",true)};
+  clearTimeout(inviteTimer);inviteTimer=setTimeout(hideInvite,45000);
+}
+function hideInvite(){clearTimeout(inviteTimer);$("incoming").classList.remove("open")}
+
+async function startCall(mode,joining){
+  if(inCall)return;
+  try{
+    local=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==="video"});
+  }catch(e){status("مقدرتش أفتح الميكروفون/الكاميرا (الصلاحية مرفوضة أو المتصفح مش مسموح بيها هنا).");local=null;return}
+  inCall=true;callMode=mode;
+  $("call").classList.add("open");$("bCam").style.display=mode==="video"?"":"none";
+  $("bMic").className="";$("bCam").className="";
+  addTile(cid,myName+" (أنت)",local,true);updInfo();
+  await sig(joining?{t:"join",mode}:{t:"invite",mode});
+}
+function toggle(kind,btn){
+  if(!local)return;
+  const ts=kind==="audio"?local.getAudioTracks():local.getVideoTracks();
+  ts.forEach(t=>t.enabled=!t.enabled);
+  btn.className=ts.length&&!t
