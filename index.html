@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليلك اليومي | أكتر من 1000 أداة مجانية</title>
+<meta name="description" content="أكتر من 1000 أداة عربية مجانية: تحويلات، حاسبات مال وصحة وتواريخ، أدوات نصوص، مولّدات، مؤقتات، وألعاب، مع اختبار شخصيتك.">
+<style>
+:root{--p:#7c3aed;--p2:#2563eb;--bg:#f5f3ff;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;text-align:center;padding:24px 16px}
+header h1{font-size:1.6rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border)}
+nav ul{list-style:none;display:flex;gap:6px;padding:8px;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--text);white-space:nowrap;font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+section{margin-bottom:24px}
+section>h2{font-size:1.35rem;color:var(--p);margin:8px 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h3{font-size:1.05rem;color:var(--p2);margin-bottom:4px}
+.m{color:var(--muted);font-size:.9rem}
+label{display:block;font-size:.9rem;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff}
+textarea{min-height:90px}
+button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1rem;cursor:pointer;margin:10px 4px 0 0;font-family:inherit}
+button.w{width:100%;margin-right:0}
+.res{margin-top:10px;padding:10px;background:var(--bg);border-radius:10px;display:none;word-break:break-word;white-space:pre-wrap}
+.big{font-size:2rem;font-weight:bold;color:var(--p);text-align:center;direction:ltr;margin:8px 0}
+.opt{display:block;width:100%;text-align:right;background:#fff;color:var(--text);border:1px solid var(--border);margin:6px 0 0}
+ul.ing{padding-right:20px}
+.chip{padding:6px 12px;font-size:.85rem;margin:6px 0 0 6px;background:#ede9fe;color:#5b21b6}
+details summary{cursor:pointer;color:var(--p2);font-weight:bold;margin-top:6px}
+.legal{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;font-size:.95rem}
+.legal h2{font-size:1.2rem;color:var(--p);margin-bottom:6px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+footer a{color:var(--p2)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌟 دليلك اليومي</h1>
+  <p><span id="cnt">1000+</span> أداة مجانية في مكان واحد</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#tools">الأدوات</a></li><li><a href="#all">كل الأدوات</a></li>
+    <li><a href="#quiz">الاختبار</a></li>
+    <li><a href="#recipes">وصفات</a></li>
+    <li><a href="#articles">مقالات</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="tools">
+  <h2>🛠️ الأدوات الأساسية</h2>
+  <div class="grid" id="toolList"></div>
+</section>
+
+<section id="all">
+  <h2>🔎 أكتر من 1000 أداة</h2>
+  <div class="card">
+    <p class="m">اكتب اسم الوحدتين أو الأداة، مثلاً: متر قدم، كيلو رطل، جدول ضرب 7، 15%، ثنائي عشري</p>
+    <input id="q" type="text" placeholder="ابحث هنا..." oninput="doSearch()">
+    <div id="chips"></div>
+    <p class="m">النتائج: <b id="cnt2"></b> أداة</p>
+  </div>
+  <div class="card" id="panel" style="display:none;margin-top:12px"></div>
+  <div id="list"></div>
+  <button class="w" id="more" onclick="moreList()">عرض المزيد</button>
+</section>
+
+<section id="quiz">
+  <h2>🎭 اختبار شخصيتك</h2>
+  <div class="card">
+    <p class="m">5 أسئلة بس، وهتعرف أنت أنهي نوع</p>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<section id="recipes">
+  <h2>🍳 وصفات سهلة</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>شوربة عدس بالكمون</h3>
+      <p class="m">⏱ 40 دقيقة</p>
+      <details>
+        <summary>عرض المكونات والطريقة</summary>
+        <p><b>المكونات:</b> كوب عدس أحمر، بصلة صغيرة، جزرة، ملعقة زيت، ملعقة كمون، 4 أكواب مية أو مرق، ملح وفلفل، نص ليمونة.</p>
+        <p><b>الطريقة:</b> حوّش البصل والجزرة في الزيت، ضيف العدس والكمون، زوّد المية واطبخ 25 دقيقة لحد ما العدس يتفتت. اخلطها لو عايزها ناعمة، واتبلها، وانقط عليها الليمون.</p>
+      </details>
+    </div>
+    <div class="card">
+      <h3>بيض بالطماطم</h3>
+      <p class="m">⏱ 20 دقيقة</p>
+      <details>
+        <summary>عرض المكونات والطريقة</summary>
+        <p><b>المكونات:</b> 3 بيضات، 3 طماطم مفرومة، بصلة، فص ثوم، ملعقة زيت، ملح وكمون وفلفل.</p>
+        <p><b>الطريقة:</b> حوّش البصل والثوم، ضيف الطماطم والتوابل لحد ما تتكون صلصة، كسّر البيض فوقها، وغطّي الحلة على نار هادية 5 دقايق.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <h2>📝 مقالات</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>5 عادات بسيطة تحسّن نومك</h3>
+      <p>ثبّت ميعاد النوم والصحيان حتى في الإجازة، وقلّل الشاشات قبل النوم بساعة، وخلّي أوضتك مظلمة وهادية، وابعد عن الكافيين بعد الظهر.</p>
+    </article>
+    <article class="card">
+      <h3>إزاي تدير ميزانيتك الشهرية</h3>
+      <p>اكتب دخلك، وحدد نسبة للضروريات ونسبة للادخار ولو صغيرة، وسجّل كل مصروف من أول شهر، وهتلاقي فرق كبير.</p>
+    </article>
+    <article class="card">
+      <h3>نصايح للمذاكرة بتركيز أكبر</h3>
+      <p>قسّم وقتك لفترات قصيرة. جرّب بومودورو: 25 دقيقة تركيز من غير موبايل، وبعدها استراحة 5 دقايق، واكتب أهم 3 حاجات فاكرها بعد كل جلسة.</p>
+    </article>
+  </div>
+</section>
+
+<section class="legal" id="privacy">
+  <h2>سياسة الخصوصية</h2>
+  <p>كل الأدوات بتشتغل داخل متصفحك، ومش بنجمع بياناتك الشخصية.</p>
+  <p>ممكن نستخدم خدمات إعلانية تضع ملفات تعريف الارتباط (Cookies) لعرض إعلانات مناسبة لاهتماماتك. تقدر تعرف أكتر من إعدادات المتصفح.</p>
+</section>
+
+<section class="legal" id="contact">
+  <h2>تواصل معنا</h2>
+  <p>لأي استفسار أو اقتراح: <a href="mailto:your@email.com">your@email.com</a></p>
+  <p>المعلومات في الموقع للتوضيح والمعرفة العامة، ولا تُعتبر استشارة طبية أو مالية أو قانونية.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="yr"></span> دليلك اليومي. جميع الحقوق محفوظة.</p>
+  <p><a href="#privacy">سياسة الخصوصية</a> · <a href="#contact">تواصل معنا</a></p>
+</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var pad=function(n){return ('0'+n).slice(-2)};
+var R=function(x){return +(+x).toPrecision(8)};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var W='⚠️ ';
+function gcd(a,b){return b?gcd(b,a%b):a}
+function latin(s){return String(s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776})}
+function num(s){s=latin(s).replace(/[٫,]/g,'.').replace(/[٬\s]/g,'');return s===''?NaN:Number(s)}
+
+var LEN={'متر':1,'كيلومتر':1000,'سنتيمتر':.01,'ميل':1609.344,'ياردة':.9144,'قدم':.3048,'بوصة':.0254};
+var WT={'كيلوجرام':1,'جرام':.001,'رطل':.453592,'أوقية':.0283495,'طن':1000};
+var AR={'متر مربع':1,'كيلومتر مربع':1e6,'فدان':4200.83,'قيراط':175.03,'قدم مربع':.092903};
+var SP={'كم/ساعة':.277778,'متر/ثانية':1,'ميل/ساعة':.44704,'عقدة':.514444};
+var TI={'ثانية':1,'دقيقة':60,'ساعة':3600,'يوم':86400,'أسبوع':604800,'شهر':2629800,'سنة':31557600};
+var DA={'بايت':1,'كيلوبايت':1024,'ميجابايت':1048576,'جيجابايت':1073741824,'تيرابايت':1099511627776};
+
+function cv(t,d,K){var k=Object.keys(K).join('|');return {t:t,d:d,f:[['v','الرقم','n',1],['a','من','s',k],['b','إلى','s',k]],r:function(v){return v.v+' '+v.a+' = <b>'+R(v.v*K[v.a]/K[v.b])+'</b> '+v.b}}}
+
+var T=[
+cv('تحويل الطول','متر وكيلومتر وميل وقدم وبوصة',LEN),
+cv('تحويل الوزن','كيلو ورطل وأوقية وطن',WT),
+cv('تحويل المساحة','متر مربع وفدان وقيراط',AR),
+cv('تحويل السرعة','كم/ساعة وميل/ساعة وعقدة',SP),
+cv('تحويل الوقت','من الثانية لحد السنة',TI),
+cv('تحويل المساحة التخزينية','بايت وميجابايت وجيجابايت',DA),
+{t:'تحويل الحرارة',d:'مئوية وفهرنهايت وكلفن',f:[['v','الرقم','n',0],['a','من','s','مئوية|فهرنهايت|كلفن'],['b','إلى','s','مئوية|فهرنهايت|كلفن']],r:function(v){var c=v.a==='فهرنهايت'?(v.v-32)*5/9:v.a==='كلفن'?v.v-273.15:v.v;var o=v.b==='فهرنهايت'?c*9/5+32:v.b==='كلفن'?c+273.15:c;return v.v+' '+v.a+' = <b>'+R(o)+'</b> '+v.b}},
+
+{t:'النسبة المئوية',d:'كام في المية من رقم',f:[['a','النسبة %','n',20],['b','من الرقم','n',100]],r:function(v){return v.a+'% من '+v.b+' = <b>'+R(v.a*v.b/100)+'</b>'}},
+{t:'نسبة الزيادة أو النقصان',d:'بين قيمتين',f:[['a','القيمة الأولى','n',100],['b','القيمة الجديدة','n',120]],r:function(v){if(!v.a)return W+'القيمة الأولى مينفعش تكون صفر';var p=(v.b-v.a)/v.a*100;return (p>=0?'زيادة ':'نقص ')+'<b>'+R(Math.abs(p))+'%</b>'}},
+{t:'حاسبة الخصم',d:'السعر بعد الخصم وقيمة التوفير',f:[['p','السعر الأصلي','n',0],['o','نسبة الخصم %','n',0]],r:function(v){return 'السعر بعد الخصم: <b>'+R(v.p*(1-v.o/100))+'</b><br>التوفير: '+R(v.p*v.o/100)}},
+{t:'حاسبة الضريبة',d:'أضف الضريبة أو استخرجها من السعر',f:[['a','المبلغ','n',0],['r','نسبة الضريبة %','n',14],['m','الطريقة','s','أضف الضريبة|استخرج الضريبة']],r:function(v){var t=v.a*v.r/100;if(v.m==='أضف الضريبة')return 'الإجمالي: <b>'+R(v.a+t)+'</b><br>الضريبة: '+R(t);var b=v.a/(1+v.r/100);return 'قبل الضريبة: <b>'+R(b)+'</b><br>الضريبة: '+R(v.a-b)}},
+{t:'تقسيم الفاتورة',d:'كل واحد يدفع كام، مع البقشيش',f:[['t','إجمالي الفاتورة','n',0],['p','عدد الأشخاص','n',2],['b','البقشيش %','n',0]],r:function(v){if(v.p<1)return W+'عدد الأشخاص لازم يكون 1 أو أكتر';var T=v.t*(1+v.b/100);return 'الإجمالي: '+R(T)+'<br>كل واحد: <b>'+R(T/v.p)+'</b>'}},
+{t:'حاسبة القسط الشهري',d:'لأي تقسيط أو قرض',f:[['a','المبلغ','n',0],['i','الفائدة السنوية %','n',0],['m','عدد الشهور','n',12]],r:function(v){if(v.m<1)return W+'اكتب عدد الشهور';var q=v.i/1200,p=q?v.a*q/(1-Math.pow(1+q,-v.m)):v.a/v.m;return 'القسط الشهري: <b>'+R(p)+'</b><br>إجمالي المدفوع: '+R(p*v.m)}},
+{t:'الفائدة المركبة',d:'فلوسك هتبقى كام بعد سنين',f:[['p','المبلغ الأولي','n',1000],['i','الفائدة السنوية %','n',10],['y','عدد السنين','n',5]],r:function(v){var A=v.p*Math.pow(1+v.i/100,v.y);return 'المبلغ بعد '+v.y+' سنة: <b>'+R(A)+'</b><br>الأرباح: '+R(A-v.p)}},
+{t:'الربح والخسارة',d:'من التكلفة وسعر البيع',f:[['c','التكلفة','n',0],['s','سعر البيع','n',0]],r:function(v){if(!v.c)return W+'اكتب التكلفة';var p=v.s-v.c;return (p>=0?'ربح: <b>':'خسارة: <b>')+R(Math.abs(p))+'</b><br>نسبته من التكلفة: '+R(p/v.c*100)+'%'}},
+{t:'حاسبة الزكاة',d:'2.5% من المدخرات لو وصلت النصاب',f:[['m','إجمالي مدخراتك','n',0],['n','قيمة النصاب','n',0]],r:function(v){if(!v.n)return W+'اكتب قيمة النصاب (85 جرام ذهب × سعر الجرام)';return v.m>=v.n?'الزكاة: <b>'+R(v.m*.025)+'</b>':'مدخراتك لسه ماوصلتش النصاب، مفيش زكاة'}},
+{t:'هدف الادخار',d:'كام شهر تحتاج توصل لهدفك',f:[['g','المبلغ المطلوب','n',0],['m','ادخارك الشهري','n',0]],r:function(v){if(v.m<=0)return W+'اكتب مبلغ الادخار الشهري';return 'محتاج <b>'+Math.ceil(v.g/v.m)+'</b> شهر'}},
+{t:'الراتب بالساعة',d:'اعرف قيمة ساعتك',f:[['s','الراتب الشهري','n',0],['h','ساعات الشغل في الأسبوع','n',40]],r:function(v){if(!v.h)return W+'اكتب ساعات الشغل';return 'قيمة الساعة: <b>'+R(v.s/(v.h*4.33))+'</b>'}},
+{t:'تحويل العملات',d:'اكتب سعر الصرف بنفسك',f:[['a','المبلغ','n',0],['r','سعر الصرف','n',1]],r:function(v){return 'الناتج: <b>'+R(v.a*v.r)+'</b>'}},
+
+{t:'مؤشر كتلة الجسم (BMI)',d:'هل وزنك مناسب لطولك؟',f:[['w','الوزن (كجم)','n',70],['h','الطول (سم)','n',170]],r:function(v){if(!v.h)return W+'اكتب الطول';var b=v.w/Math.pow(v.h/100,2);var c=b<18.5?'نحافة':b<25?'وزن طبيعي ✅':b<30?'زيادة في الوزن':'سمنة';return 'المؤشر: <b>'+R(b)+'</b><br>التصنيف: '+c+'<br><span class="m">تقريبي، ولو عندك قلق صحي استشير دكتور</span>'}},
+{t:'الوزن المثالي',d:'تقريبي حسب الطول والنوع',f:[['h','الطول (سم)','n',170],['g','النوع','s','ذكر|أنثى']],r:function(v){var inch=v.h/2.54;var k=(v.g==='ذكر'?50:45.5)+2.3*(inch-60);return 'وزنك المثالي تقريباً: <b>'+R(k)+' كجم</b>'}},
+{t:'السعرات اليومية',d:'السعرات اللي جسمك محتاجها',f:[['w','الوزن (كجم)','n',70],['h','الطول (سم)','n',170],['a','العمر','n',25],['g','النوع','s','ذكر|أنثى'],['l','مستوى النشاط','s','قليل|خفيف|متوسط|عالي']],r:function(v){var b=10*v.w+6.25*v.h-5*v.a+(v.g==='ذكر'?5:-161);var m={'قليل':1.2,'خفيف':1.375,'متوسط':1.55,'عالي':1.725}[v.l];var t=b*m;return 'احتياجك للحفاظ على وزنك: <b>'+Math.round(t)+'</b> سعرة<br>لتخسر نص كيلو في الأسبوع: <b>'+Math.round(t-500)+'</b> سعرة'}},
+{t:'كمية الماء اليومية',d:'كام لتر تشربه في اليوم',f:[['w','الوزن (كجم)','n',70]],r:function(v){return 'تقريباً: <b>'+R(v.w*.035)+' لتر</b> يومياً، وزوّد في الحر أو وقت الرياضة'}},
+{t:'موعد الولادة المتوقع',d:'بتاريخ أول يوم في آخر دورة',f:[['d','أول يوم في آخر دورة','d']],r:function(v){if(!v.d)return W+'اختار التاريخ';var x=new Date(v.d+'T00:00:00');x.setDate(x.getDate()+280);return 'الموعد المتوقع: <b>'+x.toLocaleDateString('ar-EG')+'</b>'}},
+
+{t:'حاسبة العمر',d:'بالسنين والشهور والأيام',f:[['b','تاريخ الميلاد','d']],r:function(v){if(!v.b)return W+'اختار تاريخ الميلاد';var b=new Date(v.b+'T00:00:00'),n=new Date();if(b>n)return W+'التاريخ لازم يكون في الماضي';var y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}return 'عمرك: <b>'+y+'</b> سنة و<b>'+m+'</b> شهر و<b>'+d+'</b> يوم<br>يعني حوالي '+Math.floor((n-b)/864e5)+' يوم'}},
+{t:'الأيام بين تاريخين',d:'كام يوم بين التاريخين',f:[['a','من','d'],['b','إلى','d']],r:function(v){if(!v.a||!v.b)return W+'اختار التاريخين';var x=Math.abs(new Date(v.b)-new Date(v.a))/864e5;return 'الفرق: <b>'+Math.round(x)+'</b> يوم<br>يعني حوالي '+R(x/7)+' أسبوع'}},
+{t:'إضافة أيام لتاريخ',d:'اعرف التاريخ بعد كام يوم',f:[['d','التاريخ','d'],['n','عدد الأيام','n',30]],r:function(v){if(!v.d)return W+'اختار التاريخ';var x=new Date(v.d+'T00:00:00');x.setDate(x.getDate()+v.n);return 'التاريخ الجديد: <b>'+x.toLocaleDateString('ar-EG')+'</b>'}},
+{t:'العد التنازلي لمناسبة',d:'كام يوم فاضل',f:[['d','تاريخ المناسبة','d']],r:function(v){if(!v.d)return W+'اختار التاريخ';var x=Math.ceil((new Date(v.d+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);return x>=0?'فاضل <b>'+x+'</b> يوم':'عدّى من <b>'+(-x)+'</b> يوم'}},
+
+{t:'حاسبة المتوسط',d:'اكتب الأرقام مفصولة بفاصلة',f:[['x','الأرقام','x']],r:function(v){var a=v.x.split(/[,،\s]+/).filter(Boolean).map(num);if(!a.length||a.some(isNaN))return W+'اكتب أرقام مفصولة بفاصلة';return 'المتوسط: <b>'+R(a.reduce(function(s,n){return s+n},0)/a.length)+'</b><br>الأعلى: '+Math.max.apply(null,a)+' · الأقل: '+Math.min.apply(null,a)}},
+{t:'النسبة من الدرجات',d:'درجتك من الدرجة الكلية',f:[['a','درجتك','n',0],['b','الدرجة الكلية','n',100]],r:function(v){if(!v.b)return W+'اكتب الدرجة الكلية';return 'نسبتك: <b>'+R(v.a/v.b*100)+'%</b>'}},
+{t:'مساحة ومحيط الدائرة',d:'بنصف القطر',f:[['r','نصف القطر','n',5]],r:function(v){return 'المساحة: <b>'+R(Math.PI*v.r*v.r)+'</b><br>المحيط: <b>'+R(2*Math.PI*v.r)+'</b>'}},
+{t:'حاسبة فيثاغورس',d:'الوتر في المثلث القائم',f:[['a','الضلع الأول','n',3],['b','الضلع الثاني','n',4]],r:function(v){return 'الوتر: <b>'+R(Math.sqrt(v.a*v.a+v.b*v.b))+'</b>'}},
+{t:'القاسم المشترك الأكبر والأصغر',d:'لأي رقمين صحيحين',f:[['a','الرقم الأول','n',12],['b','الرقم الثاني','n',18]],r:function(v){var g=gcd(Math.abs(v.a),Math.abs(v.b));if(!g)return W+'اكتب أرقام أكبر من صفر';return 'القاسم المشترك الأكبر: <b>'+g+'</b><br>المضاعف المشترك الأصغر: <b>'+Math.abs(v.a*v.b)/g+'</b>'}},
+{t:'فحص العدد الأولي',d:'هل الرقم أولي؟',f:[['n','الرقم','n',97]],r:function(v){var n=Math.floor(v.n);if(n<2)return 'مش عدد أولي';for(var i=2;i*i<=n;i++)if(n%i===0)return n+' مش أولي، بيقبل القسمة على <b>'+i+'</b>';return '<b>'+n+'</b> عدد أولي ✅'}},
+{t:'تبسيط الكسر',d:'اختصر الكسر لأبسط صورة',f:[['a','البسط','n',6],['b','المقام','n',8]],r:function(v){var g=gcd(Math.abs(v.a),Math.abs(v.b));if(!g||!v.b)return W+'المقام لازم يكون أكبر من صفر';return '<b>'+v.a/g+' / '+v.b/g+'</b>'}},
+
+{t:'عداد الكلمات والحروف',d:'الصق نصك واعرف عدد الكلمات والحروف',f:[['x','النص','x']],r:function(v){var t=v.x,w=t.trim()?t.trim().split(/\s+/).length:0;return 'الكلمات: <b>'+w+'</b><br>الحروف: <b>'+t.length+'</b><br>من غير مسافات: <b>'+t.replace(/\s/g,'').length+'</b>'}},
+{t:'تنسيق النص',d:'حوّل الحالة أو اعكس النص أو امسح المسافات الزايدة',f:[['x','النص','x'],['m','العملية','s','حروف كبيرة|حروف صغيرة|عكس النص|امسح المسافات الزايدة']],r:function(v){var t=v.x,o;if(v.m==='حروف كبيرة')o=t.toUpperCase();else if(v.m==='حروف صغيرة')o=t.toLowerCase();else if(v.m==='عكس النص')o=t.split('').reverse().join('');else o=t.replace(/\s+/g,' ').trim();return esc(o)}},
+{t:'ترتيب الأسطر وحذف المكرر',d:'كل سطر يترتب أبجدياً ومن غير تكرار',f:[['x','الأسطر','x']],r:function(v){var a=v.x.split('\n').map(function(s){return s.trim()}).filter(Boolean);var u=a.filter(function(s,i){return a.indexOf(s)===i}).sort(function(p,q){return p.localeCompare(q,'ar')});return esc(u.join('\n'))}},
+{t:'استخراج الإيميلات من النص',d:'الصق نص وهنطلعلك كل الإيميلات اللي فيه',f:[['x','النص','x']],r:function(v){var m=v.x.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g);return m?esc(Array.from(new Set(m)).join('\n')):W+'ماحدش من الإيميلات لقيته في النص'}},
+
+{t:'مولّد كلمة سر قوية',d:'بتتولد على جهازك ومش بتتبعت لأي مكان',f:[['l','الطول (من 8 لـ 64)','n',16]],b:'ولّد',r:function(v){var L=Math.min(64,Math.max(8,v.l)),c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*',a=new Uint32Array(L);crypto.getRandomValues(a);var p='';for(var i=0;i<L;i++)p+=c[a[i]%c.length];return '<b>'+esc(p)+'</b>'}},
+{t:'فاحص قوة كلمة السر',d:'اكتب كلمة السر وشوف قوتها (مش بتتحفظ)',f:[['p','كلمة السر','p']],b:'افحص',r:function(v){var p=v.p,s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;var L=['ضعيفة جداً ❌','ضعيفة ⚠️','متوسطة','قوية ✅','قوية جداً 🔒','قوية جداً 🔒'];return 'القوة: <b>'+L[s]+'</b>'}},
+{t:'أرقام عشوائية',d:'اختار النطاق والعدد',f:[['a','من','n',1],['b','إلى','n',100],['c','عدد الأرقام','n',5]],b:'ولّد',r:function(v){var o=[];for(var i=0;i<Math.min(v.c,100);i++)o.push(v.a+Math.floor(Math.random()*(v.b-v.a+1)));return '<b>'+o.join(' ، ')+'</b>'}},
+{t:'اختيار عشوائي من قائمة',d:'اكتب الاختيارات مفصولة بفاصلة أو سطر',f:[['x','الاختيارات','x']],b:'اختار',r:function(v){var a=v.x.split(/[,،\n]+/).map(function(s){return s.trim()}).filter(Boolean);if(!a.length)return W+'اكتب اختيار على الأقل';return 'اختيارك: <b>'+esc(a[Math.floor(Math.random()*a.length)])+'</b>'}},
+{t:'قرّر عني',d:'مش عارف تقرر؟ سيب الحظ يقرر',f:[['q','السؤال (اختياري)','text']],b:'قرّر',r:function(){var a=['نعم 👍','لا 👎','ممكن','مش دلوقتي','اسأل تاني بعد شوية','اعمل اللي قلبك بيقولك'];return '<b>'+a[Math.floor(Math.random()*a.length)]+'</b>'}},
+{t:'رمي النرد والعملة',d:'اختار وارمي',f:[['t','الأداة','s','عملة|نرد 6|نرد 20']],b:'ارمي',r:function(v){if(v.t==='عملة')return Math.random()<.5?'<b>صورة</b>':'<b>كتابة</b>';var n=v.t==='نرد 6'?6:20;return 'طلع: <b>'+(1+Math.floor(Math.random()*n))+'</b>'}},
+{t:'مولّد ألوان عشوائية',d:'لون عشوائي بكود HEX',f:[],b:'ولّد لون',r:function(){var c='#'+('000000'+Math.floor(Math.random()*16777215).toString(16)).slice(-6);return '<b>'+c+'</b><div style="height:40px;border-radius:8px;margin-top:8px;background:'+c+'"></div>'}},
+
+{t:'مؤقت المذاكرة (بومودورو)',d:'25 دقيقة تركيز، وبعدها استراحة',h:`<div class="big" id="pomd">25:00</div><div class="m" id="pomm"></div><div class="grid"><button onclick="cdGo('pom')">ابدأ</button><button onclick="cdStop('pom')">وقّف</button></div><button class="w" onclick="cdReset('pom',1500)">صفّر</button>`},
+{t:'ساعة إيقاف',d:'عدّ الوقت من الصفر',h:`<div class="big" id="swd">00:00</div><div class="m" id="swm"></div><div class="grid"><button onclick="cdGo('sw')">ابدأ</button><button onclick="cdStop('sw')">وقّف</button></div><button class="w" onclick="cdReset('sw',0)">صفّر</button>`},
+{t:'مؤقت عام',d:'حدد عدد الدقايق واضغط ابدأ',h:`<label for="gtin">عدد الدقايق</label><input id="gtin" type="text" inputmode="decimal" value="10"><div class="big" id="gtd">10:00</div><div class="m" id="gtm"></div><div class="grid"><button onclick="cdGo('gt')">ابدأ</butt
