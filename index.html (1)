@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات يومية مفيدة | حاسبات وأدوات عربية مجانية</title>
+<meta name="description" content="أدوات عربية مجانية بتحل مشاكل حقيقية: قسط القرض، زكاة الذهب، تفقيط المبلغ، موعد النوم، كام يوم على رمضان، فرق التوقيت، وأكتر.">
+</head>
+<body>
+<div id="dyt-root"></div>
+<template id="dyt-t"><style>:host{display:block}
+.app{--p:#0f766e;--p2:#0369a1;--bg:#f0fdfa;--text:#1f2937;--muted:#6b7280;--border:#d1d5db}
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;text-align:center;padding:24px 16px}
+header h1{font-size:1.6rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card h3{font-size:1.05rem;color:var(--p);margin-bottom:2px}
+.m{color:var(--muted);font-size:.9rem}
+label{display:block;font-size:.9rem;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff}
+textarea{min-height:90px}
+button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:1rem;cursor:pointer;margin:10px 4px 0 0;font-family:inherit}
+button.w{width:100%;margin-right:0}
+.chip{padding:6px 12px;font-size:.85rem;margin:8px 0 0 6px;background:#ccfbf1;color:#115e59}
+#q{margin-top:4px}
+.res{margin-top:10px;padding:10px;background:var(--bg);border-radius:10px;display:none;word-break:break-word;white-space:pre-wrap}
+.big{font-size:2rem;font-weight:bold;color:var(--p);text-align:center;direction:ltr;margin:8px 0}
+.tl{margin:0}
+#toolList{margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+</style><div class="app" dir="rtl">
+
+<header>
+  <h1>🧰 أدوات يومية مفيدة</h1>
+  <p><span id="cnt"></span> أداة مجانية، بتشتغل على جهازك ومش بتتبعت لأي مكان</p>
+</header>
+
+<main>
+  <input id="q" type="text" placeholder="ابحث عن أداة... مثلاً: زكاة، نوم، تفقيط">
+  <div id="chips"></div>
+  <div class="grid" id="toolList"></div>
+</main>
+
+<footer>
+  <p>الأدوات للمساعدة والتقدير فقط، ومش بديل عن استشارة طبية أو مالية أو قانونية.</p>
+  <p>الموقع بيستخدم إعلانات ممكن تحفظ ملفات تعريف الارتباط (Cookies). للتواصل: <a href="mailto:your@email.com">your@email.com</a></p>
+</footer>
+
+</div></template>
+<script>
+(function(){
+var host=document.getElementById('dyt-root'),root=host.attachShadow?host.attachShadow({mode:'open'}):host;
+root.appendChild(document.getElementById('dyt-t').content.cloneNode(true));
+
+var $=function(i){return root.querySelector('[id="'+i+'"]')},Z=function(n){return ('0'+n).slice(-2)},R=function(x){return +(+x).toPrecision(8)},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')},W='⚠️ ';
+function latin(s){return String(s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776})}
+function num(s){s=latin(s).replace(/[٫,]/g,'.').replace(/[٬\s]/g,'');return s===''?NaN:Number(s)}
+function rnd(n){return crypto.getRandomValues(new Uint32Array(1))[0]%n}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function lines(s){return s.split(/[\n,،]+/).map(function(x){return x.trim()}).filter(Boolean)}
+function hx(s){s=s.trim().replace('#','');if(s.length===3)s=s.replace(/./g,'$&$&');if(!/^[0-9a-f]{6}$/i.test(s))return null;return [0,2,4].map(function(i){return parseInt(s.substr(i,2),16)})}
+function lum(c){var a=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+
+var O=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'],TN=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'],HN=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+function w3(n){var h=Math.floor(n/100),r=n%100,p=[];if(h)p.push(HN[h]);if(r)p.push(r<20?O[r]:(r%10?O[r%10]+' و':'')+TN[Math.floor(r/10)]);return p.join(' و')}
+function wd(n){if(!n)return 'صفر';var G=[[1e9,'مليار','ملياران','مليارات'],[1e6,'مليون','مليونان','ملايين'],[1e3,'ألف','ألفان','آلاف']],p=[];G.forEach(function(g){var c=Math.floor(n/g[0]);n%=g[0];if(c)p.push(c===1?g[1]:c===2?g[2]:w3(c)+' '+(c<=10?g[3]:g[1]))});if(n)p.push(w3(n));return p.join(' و')}
+
+var KE="qwertyuiop[]asdfghjkl;'zxcvbnm,./",KA=['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','د','ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط','ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ'];
+var GR={'A+':4,'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'F':0};
+var IG={'دقيق':125,'سكر':200,'أرز':185,'زبدة':227,'عسل':340,'لبن':245,'زيت':218,'كاكاو':85,'شوفان':90,'ملح':292};
+var CZ={'القاهرة':'Africa/Cairo','الرياض':'Asia/Riyadh','دبي':'Asia/Dubai','الكويت':'Asia/Kuwait','عمّان':'Asia/Amman','بيروت':'Asia/Beirut','الدار البيضاء':'Africa/Casablanca','لندن':'Europe/London','باريس':'Europe/Paris','إسطنبول':'Europe/Istanbul','نيويورك':'America/New_York','لوس أنجلوس':'America/Los_Angeles','تورونتو':'America/Toronto','سيدني':'Australia/Sydney','طوكيو':'Asia/Tokyo'};
+function off(z){var d=new Date(),a=new Date(d.toLocaleString('en-US',{timeZone:'UTC'})),b=new Date(d.toLocaleString('en-US',{timeZone:z}));return (b-a)/6e4}
+var CK=Object.keys(CZ).join('|');
+
+var T=[
+/* ===== مال ===== */
+{c:'مال',t:'قسط القرض الشهري',d:'القسط وإجمالي الفوائد',f:[['a','مبلغ القرض','n',100000],['i','الفائدة السنوية %','n',20],['y','المدة بالسنين','n',5]],r:function(v){var n=v.y*12,q=v.i/1200,p=q?v.a*q/(1-Math.pow(1+q,-n)):v.a/n;return 'القسط: <b>'+R(p)+'</b><br>إجمالي الفوائد: '+R(p*n-v.a)}},
+{c:'مال',t:'ادخار شهري واستثمار',d:'فلوسك هتبقى كام لو بتحوّش كل شهر',f:[['p','مبلغ البداية','n',0],['m','الإيداع الشهري','n',1000],['i','العائد السنوي %','n',15],['y','عدد السنين','n',10]],r:function(v){var n=v.y*12,q=v.i/1200,g=Math.pow(1+q,n),A=v.p*g+v.m*(q?(g-1)/q:n),D=v.p+v.m*n;return 'المبلغ بعد '+v.y+' سنة: <b>'+R(A)+'</b><br>اللي دفعته: '+R(D)+'<br>الأرباح: '+R(A-D)}},
+{c:'مال',t:'الخصم المتتالي',d:'خصمين ورا بعض، الخصم الحقيقي كام؟',f:[['p','السعر','n',1000],['a','الخصم الأول %','n',20],['b','الخصم التاني %','n',10]],r:function(v){var f=v.p*(1-v.a/100)*(1-v.b/100);return 'السعر النهائي: <b>'+R(f)+'</b><br>الخصم الفعلي: <b>'+R(100-f/v.p*100)+'%</b> (مش '+(v.a+v.b)+'%)'}},
+{c:'مال',t:'نقطة التعادل',d:'كام وحدة لازم تبيع عشان ماتخسرش',f:[['f','التكاليف الثابتة','n',10000],['p','سعر بيع الوحدة','n',100],['c','تكلفة الوحدة','n',60]],r:function(v){if(v.p<=v.c)return W+'سعر البيع لازم يكون أكبر من التكلفة';var u=Math.ceil(v.f/(v.p-v.c));return 'لازم تبيع <b>'+u+'</b> وحدة<br>إيراد التعادل: '+R(u*v.p)}},
+{c:'مال',t:'زكاة الذهب',d:'النصاب 85 جرام عيار 24',f:[['w','وزن الذهب (جرام)','n',100],['k','العيار','s','24|21|18'],['p','سعر جرام عيار 24 (اختياري)','n',0]],r:function(v){var e=v.w*v.k/24;return 'يعادل <b>'+R(e)+'</b> جرام عيار 24<br>'+(e>=85?'وصل النصاب. الزكاة: <b>'+R(e*.025)+'</b> جرام'+(v.p?' ≈ '+R(e*.025*v.p)+' جنيه':''):'مادخلش النصاب (85 جرام)، مفيش زكاة')}},
+{c:'مال',t:'الفايدة الحقيقية للتقسيط',d:'اكتشف نسبة الفايدة المخفية في عروض التقسيط',f:[['p','السعر كاش','n',50000],['d','المقدم','n',5000],['m','القسط الشهري','n',2500],['n','عدد الشهور','n',24]],r:function(v){var L=v.p-v.d;if(L<=0)return W+'المقدم لازم يكون أقل من السعر';if(v.m*v.n<=L)return 'مفيش فايدة في العرض ده 👍';var lo=0,hi=1,q;for(var i=0;i<80;i++){q=(lo+hi)/2;if(v.m*(1-Math.pow(1+q,-v.n))/q>L)lo=q;else hi=q}return 'الفايدة الحقيقية: <b>'+R(q*1200)+'%</b> سنوياً<br>الزيادة عن السعر كاش: '+R(v.d+v.m*v.n-v.p)}},
+
+/* ===== صحة ===== */
+{c:'صحة',t:'مؤشر الكتلة والوزن الصحي',d:'وزنك مناسب؟ والنطاق الصحي لطولك',f:[['w','الوزن (كجم)','n',70],['h','الطول (سم)','n',170]],r:function(v){var m=v.h/100,b=v.w/m/m;return 'المؤشر: <b>'+R(b)+'</b> ('+(b<18.5?'نحافة':b<25?'طبيعي':b<30?'زيادة وزن':'سمنة')+')<br>النطاق الصحي لطولك: '+R(18.5*m*m)+' – '+R(24.9*m*m)+' كجم'}},
+{c:'صحة',t:'السعرات وتوزيع الماكروز',d:'سعراتك اليومية حسب هدفك مع البروتين والدهون والكربوهيدرات',f:[['w','الوزن (كجم)','n',70],['h','الطول (سم)','n',170],['a','العمر','n',25],['g','النوع','s','ذكر|أنثى'],['l','النشاط','s','قليل|خفيف|متوسط|عالي'],['o','هدفك','s','تثبيت الوزن|تنزيل الوزن|زيادة الوزن']],r:function(v){var t=(10*v.w+6.25*v.h-5*v.a+(v.g==='ذكر'?5:-161))*{'قليل':1.2,'خفيف':1.375,'متوسط':1.55,'عالي':1.725}[v.l]+(v.o==='تنزيل الوزن'?-500:v.o==='زيادة الوزن'?300:0),p=1.8*v.w,f=.8*v.w;return 'السعرات اليومية: <b>'+Math.round(t)+'</b><br>بروتين: '+Math.round(p)+' جم · دهون: '+Math.round(f)+' جم · كربوهيدرات: '+Math.max(0,Math.round((t-p*4-f*9)/4))+' جم<br><span class="m">تقديرات عامة، مش بديل عن أخصائي تغذية</span>'}},
+{c:'صحة',t:'أنسب ميعاد للنوم',d:'ميعاد النوم حسب دورات النوم (90 دقيقة)',f:[['t','هتصحى الساعة كام؟','t','07:00']],r:function(v){var p=v.t.split(':'),m=p[0]*60+ +p[1];return [6,5,4].map(function(c){var x=((m-c*90-15)%1440+1440)%1440;return '<b>'+Z(x/60|0)+':'+Z(x%60)+'</b> ('+c+' دورات = '+c*1.5+' ساعات نوم)'}).join('<br>')+'<br><span class="m">محسوبة على 15 دقيقة لحد ما تنام</span>'}},
+{c:'صحة',t:'موعد الولادة وأسبوع الحمل',d:'من أول يوم في آخر دورة',f:[['d','أول يوم في آخر دورة','d']],r:function(v){if(!v.d)return W+'اختار التاريخ';var s=new Date(v.d+'T00:00:00'),e=new Date(s.getTime()+280*864e5),n=Math.floor((Date.now()-s)/864e5);return 'الموعد المتوقع: <b>'+e.toLocaleDateString('ar-EG',{dateStyle:'full'})+'</b>'+(n>=0&&n<=294?'<br>الحمل دلوقتي في الأسبوع '+Math.floor(n/7)+' و'+n%7+' أيام':'')}},
+{c:'صحة',t:'سرعة الجري (Pace)',d:'كام دقيقة في الكيلو؟',f:[['d','المسافة (كم)','n',5],['h','الساعات','n',0],['m','الدقايق','n',30]],r:function(v){var s=(v.h*60+v.m)*60,p=s/v.d;return 'سرعتك: <b>'+Math.floor(p/60)+':'+Z(Math.round(p%60)%60)+'</b> دقيقة/كم<br>متوسط السرعة: '+R(v.d/(s/3600))+' كم/ساعة'}},
+
+/* ===== سفر ===== */
+{c:'سفر',t:'تكلفة الرحلة بالسيارة',d:'البنزين اللي هتحتاجه وتكلفته',f:[['d','المسافة (كم)','n',300],['c','استهلاك السيارة (لتر/100كم)','n',8],['p','سعر اللتر','n',15]],r:function(v){var L=v.d*v.c/100;return 'محتاج <b>'+R(L)+'</b> لتر<br>التكلفة: <b>'+R(L*v.p)+'</b>'}},
+{c:'سفر',t:'فرق التوقيت بين المدن',d:'الساعة كام عندهم؟',f:[['t','الوقت','t','12:00'],['a','من','s',CK],['b','إلى','s',CK]],r:function(v){var p=v.t.split(':'),m=p[0]*60+ +p[1]+off(CZ[v.b])-off(CZ[v.a]),dd=Math.floor(m/1440);m=(m%1440+1440)%1440;return '<b>'+Z(m/60|0)+':'+Z(m%60)+'</b> في '+v.b+(dd?' ('+(dd>0?'اليوم التالي':'اليوم السابق')+')':'')}},
+
+/* ===== تواريخ ===== */
+{c:'تواريخ',t:'عمرك وعيد ميلادك الجاي',d:'بالتفصيل، وكام يوم فاضل على عيد ميلادك',f:[['b','تاريخ الميلاد','d']],r:function(v){if(!v.b)return W+'اختار التاريخ';var b=new Date(v.b+'T00:00:00'),n=new Date();if(b>n)return W+'التاريخ لازم يكون في الماضي';var y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}var nx=new Date(n.getFullYear(),b.getMonth(),b.getDate());if(nx<new Date(n.getFullYear(),n.getMonth(),n.getDate()))nx.setFullYear(n.getFullYear()+1);return 'عمرك: <b>'+y+'</b> سنة و'+m+' شهر و'+d+' يوم<br>عيد ميلادك الجاي بعد <b>'+Math.ceil((nx-n)/864e5)+'</b> يوم'}},
+{c:'تواريخ',t:'أيام العمل بين تاريخين',d:'من غير الإجازة الأسبوعية',f:[['a','من','d'],['b','إلى','d'],['w','الإجازة الأسبوعية','s','الجمعة والسبت|السبت والأحد']],r:function(v){if(!v.a||!v.b)return W+'اختار التاريخين';var e=new Date(v.b+'T00:00:00'),n=0,t=0,x=v.w==='الجمعة والسبت'?[5,6]:[6,0];for(var d=new Date(v.a+'T00:00:00');d<=e;d.setDate(d.getDate()+1)){t++;if(x.indexOf(d.getDay())<0)n++}return 'أيام العمل: <b>'+n+'</b> من '+t+' يوم'}},
+{c:'تواريخ',t:'التاريخ الهجري',d:'حوّل تاريخ ميلادي لهجري',f:[['d','التاريخ الميلادي','d']],r:function(v){if(!v.d)return W+'اختار التاريخ';return '<b>'+new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full'}).format(new Date(v.d+'T00:00:00'))+'</b><br><span class="m">ممكن يختلف يوم حسب رؤية الهلال</span>'}},
+{c:'تواريخ',t:'كام يوم على رمضان والأعياد',d:'العد التنازلي لأقرب مناسبة هجرية',f:[['o','المناسبة','s','رمضان|عيد الفطر|عيد الأضحى|رأس السنة الهجرية']],r:function(v){var M={'رمضان':[9,1],'عيد الفطر':[10,1],'عيد الأضحى':[12,10],'رأس السنة الهجرية':[1,1]}[v.o],f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}),d=new Date();d.setHours(12,0,0,0);for(var i=0;i<400;i++){var p={};f.formatToParts(d).forEach(function(x){p[x.type]=+x.value});if(p.month===M[0]&&p.day===M[1])return i?'فاضل تقريباً <b>'+i+'</b> يوم<br>الموافق '+d.toLocaleDateString('ar-EG',{dateStyle:'full'})+'<br><span class="m">تقريبي (±يوم)</span>':'النهاردة 🎉';d.setDate(d.getDate()+1)}return W+'مقدرتش أحسب'}},
+
+/* ===== عربي ===== */
+{c:'عربي',t:'تفقيط المبلغ بالحروف',d:'اكتب المبلغ وهيتكتب بالحروف للشيكات والعقود',f:[['a','المبلغ','n',1250.5],['c','العملة','s','جنيه|ريال|درهم|دينار']],r:function(v){var a=Math.abs(v.a);if(a>=1e12)return W+'الرقم كبير جداً';var p=Math.floor(a),f=Math.round((a-p)*100),u={'جنيه':'قرش','ريال':'هللة','درهم':'فلس','دينار':'فلس'}[v.c];return 'فقط <b>'+wd(p)+' '+v.c+(f?' و'+wd(f)+' '+u:'')+'</b> لا غير<br><span class="m">راجع الصياغة قبل الاستخدام الرسمي</span>'}},
+{c:'عربي',t:'إزالة التشكيل',d:'امسح الحركات والتطويل من النص العربي',f:[['x','النص','x','الصق النص هنا']],r:function(v){return esc(v.x.replace(/[\u064B-\u065F\u0670\u0640]/g,''))}},
+{c:'عربي',t:'تصحيح الكتابة بلغة الكيبورد الغلط',d:'كتبت عربي والكيبورد إنجليزي (أو العكس)؟',f:[['x','النص','x','مثال: ,spu'],['k','الاتجاه','s','إنجليزي ← عربي|عربي ← إنجليزي']],r:function(v){var t=v.x,o='',i,c;if(v.k.indexOf('إنجليزي')===0){for(c of t){i=KE.indexOf(c.toLowerCase());o+=i<0?c:KA[i]}}else{t=t.replace(/لا/g,'b');for(c of t){i=KA.indexOf(c);o+=i<0?c:KE[i]}}return esc(o)}},
+{c:'عربي',t:'وقت القراءة وإحصائيات النص',d:'كلمات وجمل ووقت القراءة والإلقاء',f:[['x','النص','x','الصق النص هنا']],r:function(v){var t=v.x.trim(),w=t?t.split(/\s+/).length:0;if(!w)return W+'اكتب نص';return 'الكلمات: <b>'+w+'</b> · الحروف: '+t.length+' · الجمل: '+t.split(/[.!؟?]+/).filter(function(s){return s.trim()}).length+'<br>وقت القراءة: <b>'+Math.max(1,Math.ceil(w/200))+'</b> دقيقة · الإلقاء: '+Math.max(1,Math.ceil(w/130))+' دقيقة'}},
+{c:'عربي',t:'تحويل الأرقام عربي/إنجليزي',d:'١٢٣ ↔ 123 في أي نص',f:[['x','النص','x','الصق النص هنا'],['k','التحويل','s','لأرقام عربية (١٢٣)|لأرقام إنجليزية (123)']],r:function(v){return v.k.indexOf('عربية')>-1?esc(v.x.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})):esc(latin(v.x))}},
+
+/* ===== مذاكرة ===== */
+{c:'مذاكرة',t:'المعدل التراكمي GPA',d:'اكتب كل مادة في سطر: التقدير ثم الساعات',f:[['x','المواد','x','مثال: A 3 (سطر لكل مادة)']],r:function(v){var s=0,h=0;v.x.split('\n').forEach(function(l){var p=latin(l).trim().split(/\s+/),g=GR[p[0].toUpperCase()],c=+p[1];if(g!==undefined&&c>0){s+=g*c;h+=c}});return h?'المعدل: <b>'+R(s/h)+'</b> من 4 ('+h+' ساعة)':W+'اكتب كل مادة في سطر زي: A 3'}},
+{c:'مذاكرة',t:'الدرجة المطلوبة في النهائي',d:'محتاج تجيب كام عشان توصل لهدفك',f:[['c','درجتك الحالية %','n',75],['w','وزن الامتحان النهائي %','n',40],['t','الدرجة اللي عايزها %','n',90]],r:function(v){var n=(v.t-v.c*(1-v.w/100))/(v.w/100);return 'محتاج <b>'+R(n)+'%</b> في النهائي'+(n>100?'<br>مستحيل رياضياً (أكتر من 100%)':n<=0?'<br>أنت وصلت هدفك أصلاً 🎉':'')}},
+{c:'مذاكرة',t:'خطة المذاكرة للامتحان',d:'ساعات كل مادة لحد الامتحان',f:[['d','تاريخ الامتحان','d'],['s','عدد المواد','n',4],['h','ساعات المذاكرة في اليوم','n',4]],r:function(v){if(!v.d)return W+'اختار التاريخ';var n=Math.ceil((new Date(v.d+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);if(n<=0)return W+'التاريخ لازم يكون في المستقبل';var t=n*v.h;return 'فاضل <b>'+n+'</b> يوم<br>إجمالي ساعات المذاكرة: '+R(t)+'<br>لكل مادة: <b>'+R(t/v.s)+'</b> ساعة'}},
+
+/* ===== إنتاجية ===== */
+{c:'إنتاجية',t:'مؤقت بومودورو',d:'25 دقيقة تركيز و5 راحة، بيتبدلوا لوحدهم',h:`<div class="big" id="pd">25:00</div><div class="m" id="pm"></div><div class="grid"><button data-a="pomGo">ابدأ</button><button data-a="pomStop">وقّف</button></div><button class="w" data-a="pomReset">صفّر</button>`},
+{c:'إنتاجية',t:'قائمة مهام بتتحفظ',d:'مهامك بتفضل محفوظة على جهازك',h:`<div style="display:flex;gap:6px;margin-top:8px"><input id="tdi" placeholder="مهمة جديدة"><button style="margin:0" data-a="tdAdd">+</button></div><div id="tdl"></div>`},
+{c:'إنتاجية',t:'تقسيم فرق عشوائي',d:'وزّع الأسماء على فرق بالعدل',f:[['x','الأسماء','x','اسم في كل سطر'],['n','عدد الفرق','n',2]],r:function(v){var a=lines(v.x),n=Math.min(Math.max(1,Math.floor(v.n)),a.length),t=[],i;if(!a.length)return W+'اكتب الأسماء';for(i=0;i<n;i++)t.push([]);shuf(a).forEach(function(x,j){t[j%n].push(x)});return t.map(function(m,k){return '<b>فريق '+(k+1)+':</b> '+esc(m.join('، '))}).join('<br>')}},
+{c:'إنتاجية',t:'اختيار الفائزين (سحب)',d:'سحب عادل للمسابقات والجيف أواي',f:[['x','الأسماء','x','اسم في كل سطر'],['n','عدد الفائزين','n',1]],r:function(v){var a=lines(v.x);if(!a.length)return W+'اكتب الأسماء';return 'الفائزين: <b>'+esc(shuf(a).slice(0,Math.max(1,Math.floor(v.n))).join('، '))+'</b>'}},
+
+/* ===== مطورين وأمان ===== */
+{c:'مطورين',t:'منسّق JSON وفاحصه',d:'رتّب الـ JSON واعرف الخطأ فين',f:[['x','JSON','x','الصق الـ JSON هنا']],r:function(v){try{return '<div dir="ltr">'+esc(JSON.stringify(JSON.parse(v.x),null,2))+'</div>'}catch(e){return W+'فيه خطأ: '+esc(e.message)}}},
+{c:'مطورين',t:'Base64 ترميز وفك',d:'يدعم العربي',f:[['x','النص','x','الصق النص هنا'],['k','العملية','s','ترميز|فك الترميز']],r:function(v){try{return '<div dir="ltr" style="word-break:break-all">'+esc(v.k==='ترميز'?btoa(unescape(encodeURIComponent(v.x))):decodeURIComponent(escape(atob(v.x.trim()))))+'</div>'}catch(e){return W+'النص مش صالح'}}},
+{c:'مطورين',t:'ترميز وفك روابط URL',d:'لروابط فيها عربي أو رموز',f:[['x','النص أو الرابط','x','الصق هنا'],['k','العملية','s','ترميز|فك الترميز']],r:function(v){try{return '<div dir="ltr" style="word-break:break-all">'+esc(v.k==='ترميز'?encodeURIComponent(v.x):decodeURIComponent(v.x))+'</div>'}catch(e){return W+'النص مش صالح'}}},
+{c:'مطورين',t:'محوّل الألوان HEX / RGB / HSL',d:'اكتب كود اللون وشوف الباقي',f:[['c','كود اللون HEX','i','#0f766e']],r:function(v){var c=hx(v.c);if(!c)return W+'اكتب كود صح زي #0f766e';var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d%6):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return 'RGB: <b>'+c.join(', ')+'</b><br>HSL: <b>'+Math.round(h)+'°, '+Math.round(s*100)+'%, '+Math.round(l*100)+'%</b><div style="height:36px;border-radius:8px;margin-top:8px;background:rgb('+c.join(',')+')"></div>'}},
+{c:'مطورين',t:'فاحص تباين الألوان (WCAG)',d:'هل النص مقروء على الخلفية دي؟',f:[['a','لون النص','i','#333333'],['b','لون الخلفية','i','#ffffff']],r:function(v){var a=hx(v.a),b=hx(v.b);if(!a||!b)return W+'اكتب أكواد صح زي #333333';var x=lum(a),y=lum(b),q=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);return 'النسبة: <b>'+R(q)+'</b>:1<br>نص عادي AA: '+(q>=4.5?'✅':'❌')+' · AAA: '+(q>=7?'✅':'❌')+'<br>نص كبير AA: '+(q>=3?'✅':'❌')}},
+{c:'مطورين',t:'بصمة SHA-256',d:'احسب الهاش لأي نص',f:[['x','النص','x','اكتب النص هنا']],r:function(v){if(!(window.crypto&&crypto.subtle))return W+'الأداة دي بتشتغل بس على موقع https';return crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.x)).then(function(b){return '<div dir="ltr" style="word-break:break-all"><b>'+Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')+'</b></div>'})}},
+{c:'مطورين',t:'مولّد كلمة سر قوية',d:'بتتولد على جهازك فقط',f:[['l','الطول (8 لـ 64)','n',16],['s','الرموز','s','مع رموز|بدون رموز']],b:'ولّد',r:function(v){var c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'+(v.s==='مع رموز'?'!@#$%^&*-_?':''),L=Math.min(64,Math.max(8,v.l)),p='';for(var i=0;i<L;i++)p+=c[rnd(c.length)];return '<div dir="ltr"><b>'+esc(p)+'</b></div>'}},
+{c:'مطورين',t:'فاحص قوة كلمة السر',d:'تقدير الوقت اللي محتاجه المخترق (مش بتتحفظ)',f:[['p','كلمة السر','p']],b:'افحص',r:function(v){var p=v.p,k=(/[a-z]/.test(p)?26:0)+(/[A-Z]/.test(p)?26:0)+(/\d/.test(p)?10:0)+(/[^A-Za-z0-9]/.test(p)?32:0);if(!p)return W+'اكتب كلمة السر';var b=p.length*Math.log2(k),s=Math.pow(2,b)/2/1e10,h=s<60?'ثواني':s<3600?R(s/60)+' دقيقة':s<86400?R(s/3600)+' ساعة':s<31536e3?R(s/86400)+' يوم':s<31536e5?R(s/31536e3)+' سنة':'أكتر من 100 سنة';return 'القوة: <b>'+(b<28?'ضعيفة جداً ❌':b<36?'ضعيفة ⚠️':b<60?'متوسطة':b<80?'قوية ✅':'قوية جداً 🔒')+'</b> ('+Math.round(b)+' بت)<br>وقت كسرها تقريباً: '+h}},
+
+/* ===== بيت ===== */
+{c:'بيت',t:'من الأكواب للجرامات',d:'قياسات الطبخ حسب المكوّن',f:[['a','الكمية','n',1],['u','الوحدة','s','كوب|ملعقة كبيرة|ملعقة صغيرة'],['i','المكوّن','s',Object.keys(IG).join('|')]],r:function(v){return v.a+' '+v.u+' '+v.i+' ≈ <b>'+R(v.a*IG[v.i]*(v.u==='كوب'?1:v.u==='ملعقة كبيرة'?1/16:1/48))+'</b> جرام'}},
+{c:'بيت',t:'مضاعفة مقادير الوصفة',d:'غيّر عدد الأشخاص وهتتعدل المقادير',f:[['a','عدد الأشخاص في الوصفة','n',4],['b','عاوزها لكام شخص','n',6],['x','المقادير','x','مكوّن في كل سطر، مثال: 2 كوب دقيق']],r:function(v){if(!v.a)return W+'اكتب عدد الأشخاص';var k=v.b/v.a;return esc(latin(v.x).replace(/\d+\/\d+|\d+(?:\.\d+)?/g,function(m){var p=m.split('/');return R(p.length>1?p[0]/p[1]*k:m*k)}))}},
+{c:'بيت',t:'استهلاك الكهرباء',d:'جهازك بيكلفك كام في الشهر؟',f:[['w','قدرة الجهاز (واط)','n',1500],['h','ساعات التشغيل يومياً','n',8],['p','سعر الكيلوواط ساعة','n',1.5]],r:function(v){var k=v.w*v.h*30/1000;return 'الاستهلاك: <b>'+R(k)+'</b> كيلوواط ساعة شهرياً<br>التكلفة: <b>'+R(k*v.p)+'</b>'}},
+{c:'بيت',t:'كمية الدهان للأوضة',d:'كام لتر دهان تشتري',f:[['l','الطول (م)','n',5],['w','العرض (م)','n',4],['h','الارتفاع (م)','n',2.8],['o','مساحة الأبواب والشبابيك (م²)','n',4],['c','عدد الأوجه','n',2],['v','تغطية اللتر (م²)','n',10]],r:function(v){var a=2*(v.l+v.w)*v.h-v.o,L=a*v.c/v.v;return 'مساحة الحيطان: '+R(a)+' م²<br>الدهان: <b>'+R(L)+'</b> لتر (مع 10% احتياطي: '+R(L*1.1)+')'}},
+{c:'بيت',t:'عدد بلاط السيراميك',d:'كام قطعة تحتاج للأرضية',f:[['l','طول الأوضة (م)','n',5],['w','عرض الأوضة (م)','n',4],['a','طول البلاطة (سم)','n',60],['b','عرض البلاطة (سم)','n',60],['f','نسبة الهالك %','n',10]],r:function(v){var n=Math.ceil(v.l*v.w/(v.a*v.b/1e4)*(1+v.f/100));return 'محتاج <b>'+n+'</b> بلاطة<br>مساحة الأرضية: '+R(v.l*v.w)+' م²'}}
+];
+
+
+var FX=[
+['هندسة','مساحة المثلث','القاعدة,الارتفاع',(b,h)=>b*h/2,'م²'],
+['هندسة','مساحة المثلث بالأضلاع (هيرون)','الضلع الأول,الضلع التاني,الضلع التالت',(a,b,c)=>{var s=(a+b+c)/2;return Math.sqrt(s*(s-a)*(s-b)*(s-c))},'م²'],
+['هندسة','مساحة المستطيل ومحيطه','الطول,العرض',(a,b)=>'المساحة: <b>'+R(a*b)+'</b><br>المحيط: <b>'+R(2*(a+b))+'</b>'],
+['هندسة','مساحة المربع ومحيطه','الضلع',a=>'المساحة: <b>'+R(a*a)+'</b><br>المحيط: <b>'+R(4*a)+'</b>'],
+['هندسة','مساحة متوازي الأضلاع','القاعدة,الارتفاع',(b,h)=>b*h,'م²'],
+['هندسة','مساحة المعين','القطر الأول,القطر التاني',(a,b)=>a*b/2,'م²'],
+['هندسة','مساحة شبه المنحرف','القاعدة الأولى,القاعدة التانية,الارتفاع',(a,b,h)=>(a+b)/2*h,'م²'],
+['هندسة','مساحة قطاع دائري','نصف القطر,الزاوية (درجة)',(r,d)=>Math.PI*r*r*d/360,'م²'],
+['هندسة','طول القوس','نصف القطر,الزاوية (درجة)',(r,d)=>2*Math.PI*r*d/360,'م'],
+['هندسة','مساحة القطع الناقص','نصف المحور الكبير,نصف المحور الصغير',(a,b)=>Math.PI*a*b,'م²'],
+['هندسة','مساحة المضلع المنتظم','عدد الأضلاع,طول الضلع',(n,s)=>n*s*s/(4*Math.tan(Math.PI/n)),'م²'],
+['هندسة','المكعب: المساحة والحجم','الضلع',a=>'المساحة الكلية: <b>'+R(6*a*a)+'</b><br>الحجم: <b>'+R(a**3)+'</b>'],
+['هندسة','حجم متوازي المستطيلات','الطول,العرض,الارتفاع',(l,w,h)=>l*w*h,'م³'],
+['هندسة','الأسطوانة: الحجم والمساحة','نصف القطر,الارتفاع',(r,h)=>'الحجم: <b>'+R(Math.PI*r*r*h)+'</b><br>المساحة الجانبية: <b>'+R(2*Math.PI*r*h)+'</b><br>المساحة الكلية: <b>'+R(2*Math.PI*r*(r+h))+'</b>'],
+['هندسة','الكرة: الحجم والمساحة','نصف القطر',r=>'الحجم: <b>'+R(4/3*Math.PI*r**3)+'</b><br>مساحة السطح: <b>'+R(4*Math.PI*r*r)+'</b>'],
+['هندسة','حجم المخروط','نصف القطر,الارتفاع',(r,h)=>Math.PI*r*r*h/3,'م³'],
+['هندسة','حجم الهرم','مساحة القاعدة,الارتفاع',(b,h)=>b*h/3,'م³'],
+['هندسة','الوتر في المثلث القائم','الضلع الأول,الضلع التاني',(a,b)=>Math.hypot(a,b),''],
+['هندسة','الضلع الناقص في مثلث قائم','الوتر,ضلع معلوم',(c,a)=>Math.sqrt(c*c-a*a),''],
+['هندسة','المسافة بين نقطتين','x1,y1,x2,y2',(a,b,c,d)=>Math.hypot(c-a,d-b),''],
+['هندسة','ميل الخط المستقيم','x1,y1,x2,y2',(a,b,c,d)=>(d-b)/(c-a),''],
+['هندسة','سعة الخزان الأسطواني باللتر','نصف القطر (م),الارتفاع (م)',(r,h)=>Math.PI*r*r*h*1000,'لتر'],
+['فيزياء','السرعة المتوسطة','المسافة,الزمن',(d,t)=>d/t,'مسافة/زمن'],
+['فيزياء','المسافة المقطوعة','السرعة,الزمن',(v,t)=>v*t,''],
+['فيزياء','الزمن اللازم للوصول','المسافة,السرعة',(d,v)=>d/v,''],
+['فيزياء','التسارع','السرعة الابتدائية,السرعة النهائية,الزمن',(a,b,t)=>(b-a)/t,'م/ث²'],
+['فيزياء','القوة (قانون نيوتن)','الكتلة (كجم),التسارع (م/ث²)',(m,a)=>m*a,'نيوتن'],
+['فيزياء','الشغل المبذول','القوة (نيوتن),المسافة (م)',(f,d)=>f*d,'جول'],
+['فيزياء','القدرة الميكانيكية','الشغل (جول),الزمن (ث)',(w,t)=>w/t,'واط'],
+['فيزياء','الطاقة الحركية','الكتلة (كجم),السرعة (م/ث)',(m,v)=>m*v*v/2,'جول'],
+['فيزياء','طاقة الوضع','الكتلة (كجم),الارتفاع (م)',(m,h)=>m*9.81*h,'جول'],
+['فيزياء','الكثافة','الكتلة,الحجم',(m,v)=>m/v,''],
+['فيزياء','الضغط','القوة (نيوتن),المساحة (م²)',(f,a)=>f/a,'باسكال'],
+['فيزياء','زمن السقوط الحر','الارتفاع (م)',h=>Math.sqrt(2*h/9.81),'ثانية'],
+['فيزياء','سرعة الارتطام بالأرض','الارتفاع (م)',h=>Math.sqrt(2*9.81*h)*3.6,'كم/ساعة'],
+['فيزياء','مدى المقذوف','السرعة (م/ث),الزاوية (درجة)',(v,a)=>v*v*Math.sin(2*a*Math.PI/180)/9.81,'م'],
+['فيزياء','الزخم','الكتلة (كجم),السرعة (م/ث)',(m,v)=>m*v,'كجم·م/ث'],
+['فيزياء','زمن دورة البندول','الطول (م)',l=>2*Math.PI*Math.sqrt(l/9.81),'ثانية'],
+['فيزياء','سرعة الصوت حسب الحرارة','درجة الحرارة (°م)',t=>331.3+.606*t,'م/ث'],
+['فيزياء','بُعد العاصفة (من فرق البرق والرعد)','الثواني بين البرق والرعد',s=>s*343/1000,'كم'],
+['كهرباء','الجهد (قانون أوم)','التيار (أمبير),المقاومة (أوم)',(i,r)=>i*r,'فولت'],
+['كهرباء','التيار (قانون أوم)','الجهد (فولت),المقاومة (أوم)',(v,r)=>v/r,'أمبير'],
+['كهرباء','المقاومة (قانون أوم)','الجهد (فولت),التيار (أمبير)',(v,i)=>v/i,'أوم'],
+['كهرباء','القدرة الكهربائية','الجهد (فولت),التيار (أمبير)',(v,i)=>v*i,'واط'],
+['كهرباء','التيار من القدرة','القدرة (واط),الجهد (فولت)',(w,v)=>w/v,'أمبير'],
+['كهرباء','مقاومات على التوالي','مقاومة 1,مقاومة 2,مقاومة 3',(a,b,c)=>a+b+c,'أوم'],
+['كهرباء','مقاومات على التوازي','مقاومة 1,مقاومة 2,مقاومة 3',(a,b,c)=>1/(1/a+1/b+1/c),'أوم'],
+['كهرباء','مقسّم الجهد','جهد المصدر,المقاومة 1,المقاومة 2',(v,a,b)=>v*b/(a+b),'فولت'],
+['كهرباء','مقاومة الـ LED','جهد المصدر,جهد الـ LED,تيار الـ LED (أمبير)',(s,f,i)=>(s-f)/i,'أوم'],
+['كهرباء','زمن تشغيل البطارية','سعة البطارية (mAh),استهلاك الجهاز (mA)',(c,m)=>c/m,'ساعة'],
+['كهرباء','سعة مكثفين على التوالي','سعة 1,سعة 2',(a,b)=>a*b/(a+b),''],
+['رياضيات','حل معادلة الدرجة الثانية','a,b,c',(a,b,c)=>{var d=b*b-4*a*c;if(!a)return W+'a لازم تكون مش صفر';if(d<0)return 'مفيش حلول حقيقية';var s=Math.sqrt(d);return 'x₁ = <b>'+R((-b+s)/(2*a))+'</b><br>x₂ = <b>'+R((-b-s)/(2*a))+'</b>'}],
+['رياضيات','حل نظام معادلتين (a1x+b1y=c1)','a1,b1,c1,a2,b2,c2',(a,b,c,d,e,f)=>{var D=a*e-b*d;return D?'x = <b>'+R((c*e-b*f)/D)+'</b><br>y = <b>'+R((a*f-c*d)/D)+'</b>':'مفيش حل وحيد'}],
+['رياضيات','الجذر التكعيبي','الرقم',x=>Math.cbrt(x),''],
+['رياضيات','الأس','الأساس,الأس',(a,b)=>Math.pow(a,b),''],
+['رياضيات','اللوغاريتم','الرقم,الأساس',(x,b)=>Math.log(x)/Math.log(b),''],
+['رياضيات','الفاكتوريال','n',n=>{if(n<0||n>170||n%1)return W+'n عدد صحيح من 0 لـ 170';var r=1;for(var i=2;i<=n;i++)r*=i;return r},''],
+['رياضيات','التباديل P(n,r)','n,r',(n,r)=>{var p=1;for(var i=0;i<r;i++)p*=n-i;return p},''],
+['رياضيات','التوافيق C(n,r)','n,r',(n,r)=>{var p=1;for(var i=1;i<=r;i++)p=p*(n-r+i)/i;return Math.round(p)},''],
+['رياضيات','المتوسط الهندسي','الرقم الأول,الرقم التاني',(a,b)=>Math.sqrt(a*b),''],
+['رياضيات','قاعدة الثلاثة (التناسب)','الرقم A,المقابل له B,الرقم C',(a,b,c)=>b*c/a,'(المقابل لـ C)'],
+['رياضيات','من درجات لراديان','الدرجات',d=>d*Math.PI/180,'راديان'],
+['رياضيات','من راديان لدرجات','الراديان',r=>r*180/Math.PI,'درجة'],
+['رياضيات','جيب وجيب تمام وظل الزاوية','الزاوية (درجة)',d=>{var r=d*Math.PI/180;return 'sin = <b>'+R(Math.sin(r))+'</b><br>cos = <b>'+R(Math.cos(r))+'</b><br>tan = <b>'+R(Math.tan(r))+'</b>'}],
+['رياضيات','نقطة منتصف خط','x1,y1,x2,y2',(a,b,c,d)=>'( '+R((a+c)/2)+' , '+R((b+d)/2)+' )'],
+['استثمار','العائد على الاستثمار ROI','رأس المال,القيمة الحالية',(c,f)=>(f-c)/c*100,'%'],
+['استثمار','معدل النمو السنوي CAGR','القيمة في البداية,القيمة في النهاية,عدد السنين',(a,b,y)=>(Math.pow(b/a,1/y)-1)*100,'% سنوياً'],
+['استثمار','قاعدة 72: امتى فلوسك تتضاعف','العائد السنوي %',r=>72/r,'سنة'],
+['استثمار','القيمة المستقبلية لمبلغ','المبلغ الحالي,العائد السنوي %,عدد السنين',(p,r,n)=>p*Math.pow(1+r/100,n),''],
+['استثمار','القيمة الحالية لمبلغ مستقبلي','المبلغ في المستقبل,معدل الخصم %,عدد السنين',(f,r,n)=>f/Math.pow(1+r/100,n),''],
+['استثمار','قوة شراء مبلغ مع التضخم','المبلغ,التضخم السنوي %,عدد السنين',(a,i,n)=>a/Math.pow(1+i/100,n),''],
+['استثمار','هامش الربح من سعر البيع','سعر البيع,التكلفة',(p,c)=>(p-c)/p*100,'%'],
+['استثمار','سعر البيع لهامش ربح مطلوب','التكلفة,هامش الربح المطلوب %',(c,m)=>c/(1-m/100),''],
+['استثمار','نسبة الإيجار من الدخل','الإيجار الشهري,الدخل الشهري',(r,i)=>r/i*100,'% (المعقول أقل من 30%)'],
+['استثمار','مقارنة سعر الوحدة (أيهما أوفر)','سعر العبوة,كمية العبوة',(p,q)=>p/q,'للوحدة'],
+['استثمار','عائد الإيجار على العقار','سعر العقار,الإيجار السنوي',(p,r)=>r/p*100,'% سنوياً'],
+['استثمار','سعر الذهب بالمصنعية','الوزن (جرام),سعر الجرام,المصنعية للجرام',(w,p,m)=>w*(p+m),''],
+['لياقة','أقصى ضربات للقلب','العمر',a=>220-a,'ضربة/دقيقة'],
+['لياقة','نطاق حرق الدهون (ضربات القلب)','العمر',a=>'من <b>'+Math.round((220-a)*.6)+'</b> إلى <b>'+Math.round((220-a)*.7)+'</b> ضربة/دقيقة'],
+['لياقة','نسبة الخصر للطول','محيط الخصر (سم),الطول (سم)',(w,h)=>w/h,'(الأفضل أقل من 0.5)'],
+['لياقة','نسبة الخصر للورك','محيط الخصر,محيط الورك',(w,h)=>w/h,''],
+['لياقة','سعرات المشي','وزنك (كجم),المدة (دقيقة)',(k,m)=>3.5*k*m/60,'سعرة'],
+['لياقة','سعرات الجري','وزنك (كجم),المدة (دقيقة)',(k,m)=>9.8*k*m/60,'سعرة'],
+['لياقة','سعرات السباحة','وزنك (كجم),المدة (دقيقة)',(k,m)=>7*k*m/60,'سعرة'],
+['لياقة','سعرات ركوب الدراجة','وزنك (كجم),المدة (دقيقة)',(k,m)=>7.5*k*m/60,'سعرة'],
+['لياقة','البروتين اليومي للرياضيين','وزنك (كجم)',k=>k*1.6,'جرام'],
+['لياقة','سكر الدم من mg/dL إلى mmol/L','mg/dL',x=>x/18.016,'mmol/L'],
+['لياقة','سكر الدم من mmol/L إلى mg/dL','mmol/L',x=>x*18.016,'mg/dL'],
+['لياقة','أقصى وزن لتكرار واحد (1RM)','الوزن المرفوع,عدد التكرارات',(w,r)=>w*(1+r/30),'كجم'],
+['بناء','عدد الطوب لحيطة','مساحة الحيطة (م²),طول الطوبة (سم),ارتفاع الطوبة (سم)',(a,l,h)=>Math.ceil(a/((l+1)*(h+1)/1e4)),'طوبة'],
+['بناء','كمية الخرسانة','الطول (م),العرض (م),السمك (سم)',(l,w,t)=>l*w*t/100,'م³'],
+['بناء','مساحة جدران الأوضة','الطول,العرض,الارتفاع',(l,w,h)=>2*(l+w)*h,'م²'],
+['بناء','عدد درجات السلم','ارتفاع الدور (سم)',h=>Math.ceil(h/17),'درجة'],
+['بناء','سعة حوض السمك','الطول (سم),العرض (سم),الارتفاع (سم)',(l,w,h)=>l*w*h/1000,'لتر'],
+['بناء','سعة حمام السباحة','الطول (م),العرض (م),العمق (م)',(l,w,d)=>l*w*d*1000,'لتر'],
+['بناء','أنسب مسافة لمشاهدة التلفزيون','حجم الشاشة (بوصة)',i=>i*2.54*1.5/100,'متر تقريباً'],
+['بناء','الأرض: من متر لفدان وقيراط وسهم','المساحة بالمتر المربع',m=>{var f=Math.floor(m/4200.83),r=m-f*4200.83,q=Math.floor(r/175.035),s=(r-q*175.035)/7.293;return '<b>'+f+'</b> فدان و<b>'+q+'</b> قيراط و<b>'+R(s)+'</b> سهم'}],
+['بناء','الأرض: من فدان وقيراط وسهم لمتر','فدان,قيراط,سهم',(f,q,s)=>f*4200.83+q*175.035+s*7.293,'م²'],
+['سيارات','استهلاك السيارة (لتر/100كم)','اللترات,المسافة (كم)',(l,k)=>l/k*100,'لتر/100كم'],
+['سيارات','كام كيلو بتقطع في اللتر','المسافة (كم),اللترات',(k,l)=>k/l,'كم/لتر'],
+['سيارات','زمن الرحلة','المسافة (كم),متوسط السرعة (كم/س)',(d,s)=>{var m=Math.round(d/s*60);return '<b>'+Math.floor(m/60)+'</b> ساعة و<b>'+m%60+'</b> دقيقة'}],
+['سيارات','تكلفة الكيلومتر','إجمالي المصاريف,الكيلومترات',(c,k)=>c/k,'للكيلو'],
+['سيارات','ضغط الإطار من PSI إلى بار','PSI',p=>p*.0689476,'بار'],
+['سيارات','ضغط الإطار من بار إلى PSI','بار',b=>b/.0689476,'PSI']
+];
+FX.forEach(function(x){var L=x[2].split(',');T.push({c:x[0],t:x[1],d:'المدخلات: '+L.join('، '),f:L.map(function(l,i){return ['v'+i,l,'n','']}),r:function(v){var o=x[3].apply(null,L.map(function(_,i){return v['v'+i]}));return typeof o==='string'?o:isFinite(o)?'<b>'+R(o)+'</b> '+(x[4]||''):W+'المدخلات مش مظبوطة'}})});
+
+function fld(f,i){var id=i+'_'+f[0],l='<label for="'+id+'">'+f[1]+'</label>',t=f[2],d=f[3];
+  if(t==='s')return l+'<select id="'+id+'">'+d.split('|').map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>';
+  if(t==='x')return l+'<textarea id="'+id+'" placeholder="'+(d||'')+'"></textarea>';
+  return l+'<input id="'+id+'" type="'+({d:'date',t:'time',p:'password'}[t]||'text')+'"'+(t==='n'?' inputmode="decimal"':'')+' value="'+(d===undefined?'':d)+'">'}
+function card(x,i){return '<div class="card tl" data-c="'+x.c+'" data-s="'+x.t+' '+x.d+'"><h3>'+x.t+'</h3><p class="m">'+x.d+'</p>'+(x.h||((x.f||[]).map(function(f){return fld(f,i)}).join('')+'<button class="w" data-run="'+i+'">'+(x.b||'احسب')+'</button><div class="res" id="r'+i+'"></div>'))+'</div>'}
+function run(i){var x=T[i],v={};(x.f||[]).forEach(function(f){var e=$(i+'_'+f[0]);v[f[0]]=f[2]==='n'?num(e.value):e.value});
+  var r=$('r'+i);r.style.display='block';
+  if(Object.keys(v).some(function(k){return typeof v[k]==='number'&&isNaN(v[k])})){r.innerHTML=W+'اكتب كل الأرقام صح';return}
+  try{Promise.resolve(x.r(v)).then(function(o){r.innerHTML=o},function(){r.innerHTML=W+'حصل خطأ، راجع المدخلات'})}catch(e){r.innerHTML=W+'حصل خطأ، راجع المدخلات'}}
+
+var cat='';
+function flt(){var q=$('q').value.trim();[].forEach.call(root.querySelectorAll('.tl'),function(e){e.style.display=(!cat||e.dataset.c===cat)&&(!q||e.dataset.s.indexOf(q)>-1)?'':'none'})}
+function setCat(c){cat=c;flt()}
+
+var PM={m:'w',l:1500,i:0};
+function pomDraw(){$('pd').textContent=Z(PM.l/60|0)+':'+Z(PM.l%60);$('pm').textContent=PM.m==='w'?'🍅 وقت التركيز':'☕ وقت الراحة'}
+function pomGo(){if(PM.i)return;PM.i=setInterval(function(){if(--PM.l<0){PM.m=PM.m==='w'?'b':'w';PM.l=PM.m==='w'?1500:300;try{navigator.vibrate(300)}catch(e){}}pomDraw()},1000)}
+function pomStop(){clearInterval(PM.i);PM.i=0}
+function pomReset(){pomStop();PM.m='w';PM.l=1500;pomDraw()}
+
+function tdLoad(){try{return JSON.parse(localStorage.getItem('td')||'[]')}catch(e){return[]}}
+function tdSave(a){try{localStorage.setItem('td',JSON.stringify(a))}catch(e){}}
+function tdDraw(){$('tdl').innerHTML=tdLoad().map(function(t,i){return '<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><span style="flex:1">'+esc(t)+'</span><button style="margin:0;padding:4px 10px" data-a="tdDel" data-i="'+i+'">✓</button></div>'}).join('')||'<p class="m">مفيش مهام 🎉</p>'}
+function tdAdd(){var t=$('tdi').value.trim();if(!t)return;var a=tdLoad();a.push(t);tdSave(a);$('tdi').value='';tdDraw()}
+function tdDel(i){var a=tdLoad();a.splice(i,1);tdSave(a);tdDraw()}
+
+root.addEventListener('click',function(e){var b=e.target.closest('[data-run],[data-a],[data-cat]');if(!b)return;var d=b.dataset;if(d.run!==undefined)run(+d.run);else if(d.a==='tdDel')tdDel(+d.i);else if(d.a)({pomGo:pomGo,pomStop:pomStop,pomReset:pomReset,tdAdd:tdAdd})[d.a]();else setCat(d.cat)});
+root.addEventListener('input',function(e){if(e.target.id==='q')flt()});
+$('toolList').innerHTML=T.map(card).join('');
+$('chips').innerHTML=['الكل'].concat(T.map(function(x){return x.c}).filter(function(c,i,a){return a.indexOf(c)===i})).map(function(c){return '<button class="chip" data-cat="'+(c==='الكل'?'':c)+'">'+c+'</button>'}).join('');
+$('cnt').textContent=T.length;
+pomReset();tdDraw();
+
+})();
+</script>
+
+<script>(function(s){s.dataset.zone='12487140',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+</body>
+</html>
